@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>KAMASTOP AI — Prototype</title>
+<style>
+:root{--bg:#0b1224;--panel:#111c35;--panel2:#172544;--text:#f4f7ff;--muted:#a8b6d3;--accent:#64b5ff;--line:#29395b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1224,#101a35 55%,#0c1730);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:850px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:10px 2px 18px;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#2477d5,#7c5cff);display:grid;place-items:center;font-size:24px;font-weight:800}
+h1{font-size:20px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.mode{margin-left:auto;border:1px solid #806a2d;color:#ffd979;background:#40351a;padding:6px 9px;border-radius:999px;font-size:11px;white-space:nowrap}
+main{flex:1;padding:22px 0;display:flex;flex-direction:column;gap:16px}
+.welcome{padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17294b,#111c35)}
+.welcome h2{font-size:25px;margin:0 0 8px}.welcome p{color:var(--muted);line-height:1.5;margin:0}
+.notice{font-size:12px;color:#ffe3a1;background:#332b19;border:1px solid #65502a;padding:10px 12px;border-radius:12px;line-height:1.45}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px}.suggestions button{background:#172544;border:1px solid var(--line);color:#dce9ff;border-radius:999px;padding:9px 12px;font-size:13px}
+#chat{display:flex;flex-direction:column;gap:12px}.msg{max-width:90%;padding:12px 14px;border-radius:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#172544;border:1px solid var(--line);align-self:flex-start}.user{background:#245eaa;align-self:flex-end}
+.composer{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#0b1224 18%);padding:14px 0 6px}
+form{display:flex;gap:8px;background:#111c35;border:1px solid #34496f;border-radius:17px;padding:7px}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px;font-size:16px}
+.send{border:0;background:#3989e8;color:white;font-weight:700;border-radius:12px;padding:0 17px}
+footer{color:#8191b1;text-align:center;font-size:11px;padding:12px 0}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+@media(min-width:650px){.app{padding:24px}.welcome{padding:28px}.welcome h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">K</div>
+  <div><h1>KAMASTOP AI</h1><p>Assistant intelligent • Projet malien</p></div>
+  <span class="mode">MODE DÉMO</span>
+</header>
+<main>
+  <section class="welcome">
+    <h2>Bonjour ! Je suis KAMASTOP AI.</h2>
+    <p>Je suis le premier prototype de ton assistant. Essaie une question ci-dessous. Cette version teste l'interface ; elle n'est pas encore connectée à un véritable moteur d'intelligence artificielle.</p>
+  </section>
+  <div class="notice">Important : les réponses de cette démonstration sont préparées à l'avance. Ne partage aucune information personnelle ou confidentielle.</div>
+  <div class="suggestions">
+    <button type="button" data-q="Aide-moi à rédiger une lettre professionnelle.">Rédiger une lettre</button>
+    <button type="button" data-q="Comment gérer le stock d'une boutique avec Excel ?">Gestion de stock</button>
+    <button type="button" data-q="Donne-moi une idée de petit commerce au Mali.">Idée de commerce</button>
+  </div>
+  <section id="chat" aria-live="polite">
+    <div class="msg bot">Bienvenue dans KAMASTOP AI ! Écris une question pour tester notre prototype.</div>
+  </section>
+</main>
+<div class="composer">
+  <form id="form">
+    <input id="prompt" autocomplete="off" placeholder="Écris ton message..." aria-label="Ton message">
+    <button class="send" type="submit">Envoyer</button>
+  </form>
+  <div class="small">Prototype local — connexion IA à ajouter dans une prochaine étape.</div>
+</div>
+<footer>© KAMASTOP AI • Une initiative technologique au Mali 🇲🇱</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt');
+function reply(q){
+ const s=q.toLowerCase();
+ if(s.includes('lettre')||s.includes('courrier')) return "Bien sûr. Pour préparer une lettre professionnelle, indique le destinataire, l'objet et le but de la lettre. Je pourrai ensuite t'aider à la rédiger.";
+ if(s.includes('stock')||s.includes('excel')) return "Pour gérer un stock dans Excel, crée les colonnes : Produit, Stock initial, Entrées, Sorties et Stock restant. Le stock restant se calcule avec : =B2+C2-D2. Ceci est un conseil de démonstration.";
+ if(s.includes('commerce')||s.includes('idée')) return "Une piste à étudier : proposer aux petits commerces un service de création d'affiches, de catalogues WhatsApp et de suivi simple des ventes. Vérifie d'abord la demande et les coûts dans ta zone.";
+ if(s.includes('bonjour')||s.includes('salut')) return "Bonjour ! Ravi de te retrouver. Que souhaites-tu faire aujourd'hui ?";
+ return "Merci pour ta question ! Cette version est encore en mode démonstration et ne possède pas de véritable moteur IA. La prochaine étape sera de connecter KAMASTOP AI à un modèle d'intelligence artificielle pour produire des réponses adaptées à tes questions.";
+}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function send(q){q=q.trim();if(!q)return;add(q,'user');input.value='';setTimeout(()=>add(reply(q),'bot'),250);}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();send(input.value);});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+</script>
+</body>
+</html>
