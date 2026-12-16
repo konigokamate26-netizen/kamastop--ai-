@@ -70,7 +70,24 @@ function reply(q){
  return "Merci pour ta question ! Cette version est encore en mode démonstration et ne possède pas de véritable moteur IA. La prochaine étape sera de connecter KAMASTOP AI à un modèle d'intelligence artificielle pour produire des réponses adaptées à tes questions.";
 }
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
-function send(q){q=q.trim();if(!q)return;add(q,'user');input.value='';setTimeout(()=>add(reply(q),'bot'),250);}
+async function send(q){
+  q=q.trim();
+  if(!q)return;
+  add(q,'user');
+  input.value='';
+  const loading=add('KAMASTOP AI réfléchit...','bot');
+  try{
+    const res=await fetch('https://kamastop-ai-api-2026.konigokamate26.workers.dev/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:q})
+    });
+    const data=await res.json();
+    loading.textContent=data.reply||data.error||'Aucune réponse reçue.';
+  }catch(e){
+    loading.textContent='Connexion impossible. Réessaie.';
+  }
+}
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();send(input.value);});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
 </script>
